@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify Clone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Spotify navigation">
+      <div class="nav-card">
+        <button class="brand-row" aria-label="Spotify home">
+          <span class="brand-mark">S</span>
+          <span>Spotify</span>
+        </button>
+        <button class="nav-link active">
+          <span class="nav-icon">H</span>
+          <span>Home</span>
+        </button>
+        <button class="nav-link">
+          <span class="nav-icon">Q</span>
+          <span>Search</span>
+        </button>
+      </div>
+
+      <section class="library-card">
+        <div class="library-head">
+          <button class="library-title">
+            <span class="nav-icon">L</span>
+            <span>Your Library</span>
+          </button>
+          <button class="round-btn" aria-label="Create playlist">+</button>
+        </div>
+
+        <div class="library-filters">
+          <button class="pill active" data-filter="all">Playlists</button>
+          <button class="pill" data-filter="music">Artists</button>
+          <button class="pill" data-filter="podcast">Podcasts</button>
+        </div>
+
+        <div class="library-search">
+          <span>Q</span>
+          <input id="searchInput" type="search" placeholder="Search in Your Library" />
+        </div>
+
+        <div class="mini-list" id="miniList"></div>
+      </section>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="history-buttons" aria-label="Navigation history">
+          <button class="circle-btn" aria-label="Back">&lt;</button>
+          <button class="circle-btn" aria-label="Forward">&gt;</button>
+        </div>
+        <div class="top-actions">
+          <span class="user-badge" id="userBadge">Guest</span>
+          <button class="premium-btn hidden" id="adminToggle">Admin Panel</button>
+          <button class="install-btn" id="logoutBtn">Logout</button>
+          <button class="circle-btn" aria-label="Notifications">!</button>
+          <button class="avatar" aria-label="Account">G</button>
+        </div>
+      </header>
+
+      <section class="admin-panel hidden" id="adminPanel">
+        <div class="section-title">
+          <h2>Add Song</h2>
+          <button class="show-btn" id="cancelAdmin">Close</button>
+        </div>
+        <form class="song-form" id="songForm">
+          <input name="title" type="text" placeholder="Song title" required />
+          <input name="artist" type="text" placeholder="Artist" required />
+          <select name="category" required>
+            <option value="music">Music</option>
+            <option value="pop">Pop</option>
+            <option value="romantic">Romantic</option>
+            <option value="punjabi">Punjabi</option>
+            <option value="lofi">Lo-fi</option>
+            <option value="workout">Workout</option>
+            <option value="edm">EDM</option>
+            <option value="podcast">Podcast</option>
+          </select>
+          <input name="symbol" type="text" placeholder="Symbol" maxlength="2" value="♪" />
+          <textarea name="description" placeholder="Short description"></textarea>
+          <label class="file-picker">
+            <span>Choose audio file</span>
+            <input name="audio" type="file" accept="audio/*" required />
+          </label>
+          <button class="submit-btn" type="submit">Upload Song</button>
+        </form>
+      </section>
+
+      <section class="hero">
+        <div class="chips">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="music">Music</button>
+          <button class="chip" data-filter="podcast">Podcasts</button>
+        </div>
+
+        <h1>Good afternoon</h1>
+        <div class="quick-grid" id="quickGrid"></div>
+      </section>
+
+      <section class="content-row">
+        <div class="section-title">
+          <h2>Made for you</h2>
+          <button class="show-btn">Show all</button>
+        </div>
+        <div class="cards" id="moodCards"></div>
+      </section>
+
+      <section class="content-row">
+        <div class="section-title">
+          <h2>Recently played</h2>
+          <button class="show-btn">Show all</button>
+        </div>
+        <div class="wide-scroller" id="jumpCards"></div>
+      </section>
+    </main>
+
+    <aside class="now-panel">
+      <div class="panel-head">
+        <h3 id="panelPlaylist">Now Playing</h3>
+        <button class="circle-btn small" id="closePanel" aria-label="Close now playing">x</button>
+      </div>
+
+      <div class="big-art" id="bigArt">
+        <span>&#9835;</span>
+      </div>
+
+      <div class="song-info">
+        <div>
+          <h2 id="sideTitle">Select a track</h2>
+          <p id="sideArtist">Your songs will appear here</p>
+        </div>
+        <button class="add-btn" aria-label="Save to library">+</button>
+      </div>
+
+      <div class="artist-card">
+        <div class="artist-cover"></div>
+        <div>
+          <h4>About the artist</h4>
+          <p id="aboutText">Pick a playlist to start playing. Add your own audio URLs in script.js.</p>
+        </div>
+      </div>
+
+      <div class="queue">
+        <div class="section-title compact">
+          <h3>Next in queue</h3>
+        </div>
+        <div id="queueList"></div>
+      </div>
+    </aside>
+
+    <footer class="player">
+      <div class="current">
+        <div class="thumb" id="footerThumb">&#9835;</div>
+        <div class="current-text">
+          <h4 id="footerTitle">No song selected</h4>
+          <p id="footerArtist">Choose playlist</p>
+        </div>
+        <button class="mini-action" aria-label="Save current song">+</button>
+      </div>
+
+      <div class="player-center">
+        <div class="controls">
+          <button id="shuffleBtn" aria-label="Shuffle">S</button>
+          <button id="prevBtn" aria-label="Previous">|&lt;</button>
+          <button id="playBtn" class="play" aria-label="Play">&#9654;</button>
+          <button id="nextBtn" aria-label="Next">&gt;|</button>
+          <button id="repeatBtn" aria-label="Repeat">R</button>
+        </div>
+        <div class="progress-row">
+          <span id="currentTime">0:00</span>
+          <input id="progress" type="range" min="0" max="100" value="0" aria-label="Song progress" />
+          <span id="duration">0:00</span>
+        </div>
+      </div>
+
+      <div class="player-right">
+        <button aria-label="Queue">Q</button>
+        <button aria-label="Volume">V</button>
+        <input id="volume" type="range" min="0" max="1" step="0.01" value="0.85" aria-label="Volume" />
+        <button aria-label="Fullscreen">[]</button>
+      </div>
+
+      <audio id="audio"></audio>
+    </footer>
+  </div>
+
+  <div class="auth-screen" id="authScreen">
+    <form class="auth-card" id="authForm">
+      <div>
+        <span class="brand-mark">S</span>
+        <h1 id="authTitle">Login</h1>
+        <p id="authHint">Sign in to listen to songs.</p>
+      </div>
+      <input id="nameField" name="name" type="text" placeholder="Name" class="hidden" />
+      <input name="email" type="email" placeholder="Email" required />
+      <input name="password" type="password" placeholder="Password" minlength="6" required />
+      <div class="role-field hidden" id="roleField">
+        <span>Register as</span>
+        <label><input type="radio" name="role" value="user" checked /> User</label>
+        <label><input type="radio" name="role" value="admin" /> Admin</label>
+      </div>
+      <input id="adminCodeField" name="adminCode" type="password" placeholder="Admin signup code" class="hidden" />
+      <button class="submit-btn" type="submit" id="authSubmit">Login</button>
+      <button class="show-btn" type="button" id="switchAuth">Create an account</button>
+      <p class="form-message" id="authMessage"></p>
+    </form>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
