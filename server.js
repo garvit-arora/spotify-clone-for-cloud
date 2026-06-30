@@ -127,7 +127,7 @@ async function ensureDatabase() {
       artist VARCHAR(180) NOT NULL,
       genre VARCHAR(80) NOT NULL DEFAULT 'music',
       description TEXT,
-      symbol VARCHAR(8) NOT NULL DEFAULT '♪',
+      symbol VARCHAR(8) NOT NULL DEFAULT 'Music',
       colors JSON NULL,
       file_path VARCHAR(255) NOT NULL,
       uploaded_by INT NULL,
